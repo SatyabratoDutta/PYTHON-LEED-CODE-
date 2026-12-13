@@ -1,0 +1,19 @@
+class Solution:
+    def read(self, buf, n):
+        i = 0
+
+        while i < n:
+            temp = [""] * 4
+            count = read4(temp)
+
+            if count == 0:
+                break
+
+            for j in range(count):
+                if i == n:
+                    break
+
+                buf[i] = temp[j]
+                i += 1
+
+        return i
