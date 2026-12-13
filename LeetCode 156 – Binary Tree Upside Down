@@ -1,0 +1,18 @@
+class Solution:
+    def upsideDownBinaryTree(self, root):
+        curr = root
+        prev = None
+        prev_right = None
+
+        while curr:
+            next_node = curr.left
+
+            curr.left = prev_right
+            prev_right = curr.right
+
+            curr.right = prev
+            prev = curr
+
+            curr = next_node
+
+        return prev
