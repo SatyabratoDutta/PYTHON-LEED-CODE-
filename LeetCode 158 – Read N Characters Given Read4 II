@@ -1,0 +1,21 @@
+class Solution:
+    def __init__(self):
+        self.queue = []
+
+    def read(self, buf, n):
+        i = 0
+
+        while i < n:
+            if not self.queue:
+                temp = [""] * 4
+                count = read4(temp)
+
+                if count == 0:
+                    break
+
+                self.queue = temp[:count]
+
+            buf[i] = self.queue.pop(0)
+            i += 1
+
+        return i
