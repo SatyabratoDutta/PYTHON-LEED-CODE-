@@ -1,0 +1,20 @@
+class TwoSum:
+
+    def __init__(self):
+        self.nums = []
+
+    def add(self, number):
+        self.nums.append(number)
+
+    def find(self, value):
+        seen = set()
+
+        for num in self.nums:
+            target = value - num
+
+            if target in seen:
+                return True
+
+            seen.add(num)
+
+        return False
